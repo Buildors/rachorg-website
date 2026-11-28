@@ -297,7 +297,7 @@ export const chapters = [
     "sources": [
       {
         "title": "Linux Foundation, Dirk Hohndel interviews Torvalds at the 2016 Toronto keynote",
-        "url": "https://www.youtube.com/watch?v=xFX7g0Aq2mg"
+        "url": "https://www.linux.com/news/linuxcon-containercon-north-america-videos/"
       },
       {
         "title": "Linux.com, interviews with kernel developers at the Toronto conference",
