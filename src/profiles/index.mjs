@@ -32,7 +32,9 @@ import { jeanneGang } from "./jeanne-gang.mjs";
 
 import { svantePaabo } from "./svante-paabo.mjs";
 
-export const profiles = [svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
+import { cynthiaBreazeal } from "./cynthia-breazeal.mjs";
+
+export const profiles = [cynthiaBreazeal, svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
 
 const formatDate = (isoDate) => new Intl.DateTimeFormat("en-US", {
   year: "numeric",
