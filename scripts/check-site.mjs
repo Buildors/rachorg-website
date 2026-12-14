@@ -70,7 +70,8 @@ for (const profile of profilePages.filter((page) => page.type === "profile")) {
   const uniqueSourceIds = new Set(sourceIds);
   const citedSourceIds = new Set([...profile.body.matchAll(/href="#source-(\d+)"/g)].map((match) => Number(match[1])));
   const requiredImageFields = [
-    "image", "imageAlt", "imageCredit", "imageCreator", "imageCreatorAccount",
+    "image", "imageAlt", "imageCredit",
+    ...(profile.imageCopyrightHolder ? ["imageCopyrightHolder"] : ["imageCreator", "imageCreatorAccount"]),
     "imageSource", "imageSourceRevision", "imageLicense", "imageLicenseUrl",
     "imageCreditText", "imageDisplayNote", "imageCaption"
   ];
@@ -89,8 +90,9 @@ for (const profile of profilePages.filter((page) => page.type === "profile")) {
   if (!source.includes('"@type":"Article"')) problems.push(`${file} is missing Article structured data`);
   if (!source.includes(`https://rachorg.org${profile.image}`)) problems.push(`${file} is missing its profile image metadata`);
   if (!source.includes('"@type":"ImageObject"') || !source.includes('"creditText"') || !source.includes('"license"')) problems.push(`${file} is missing licensed ImageObject structured data`);
-  if (!source.includes(profile.imageCreator) || !source.includes(profile.imageLicenseUrl) || !source.includes(profile.imageDisplayNote)) problems.push(`${file} is missing visible portrait attribution or modification disclosure`);
-  if (!profilesHubSource.includes(profile.imageCreator) || !profilesHubSource.includes(profile.imageLicenseUrl)) problems.push(`/profiles is missing the visible portrait credit for ${profile.title}`);
+  const imageAttribution = profile.imageCreator || profile.imageCopyrightHolder;
+  if (!source.includes(imageAttribution) || !source.includes(profile.imageLicenseUrl) || !source.includes(profile.imageDisplayNote)) problems.push(`${file} is missing visible portrait attribution or modification disclosure`);
+  if (!profilesHubSource.includes(imageAttribution) || !profilesHubSource.includes(profile.imageLicenseUrl)) problems.push(`/profiles is missing the visible portrait credit for ${profile.title}`);
   if (!source.includes("Why RACH recognizes")) problems.push(`${file} is missing its recognition rationale`);
   if (!source.includes("Recognizing the Achievements and Contributions to Humanity")) problems.push(`${file} is missing the expanded RACH mission`);
   if (!profile.draft && (!source.includes(`<meta property="article:published_time" content="${profile.datePublished}">`) || !source.includes(`"datePublished":"${profile.datePublished}"`))) problems.push(`${file} is missing its published-date metadata`);

@@ -88,16 +88,17 @@ function structuredData(page, canonical) {
   const graph = [organization];
 
   if (page.type === "profile") {
-    const image = page.imageCreator ? {
+    const image = page.imageCreator || page.imageCopyrightHolder ? {
       "@type": "ImageObject",
       url: `https://rachorg.org${page.image}`,
       contentUrl: `https://rachorg.org${page.image}`,
       caption: page.imageCaption,
-      creator: {
+      ...(page.imageCreator ? { creator: {
         "@type": page.imageCreatorType || "Person",
         name: page.imageCreator,
         url: page.imageSource
-      },
+      } } : {}),
+      ...(page.imageCopyrightHolder ? { copyrightHolder: { "@type": "Person", name: page.imageCopyrightHolder } } : {}),
       creditText: page.imageCreditText,
       license: page.imageLicenseUrl,
       acquireLicensePage: page.imageSource

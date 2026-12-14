@@ -54,7 +54,9 @@ import { donaldKnuth } from "./donald-knuth.mjs";
 
 import { renzoPiano } from "./renzo-piano.mjs";
 
-export const profiles = [renzoPiano, donaldKnuth, rodneyBrooks, jamesAllison, mayaLin, bjarneStroustrup, joyBuolamwini, michaelJFox, mosheSafdie, ebenUpton, cynthiaBreazeal, svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
+import { lindaFried } from "./linda-fried.mjs";
+
+export const profiles = [lindaFried, renzoPiano, donaldKnuth, rodneyBrooks, jamesAllison, mayaLin, bjarneStroustrup, joyBuolamwini, michaelJFox, mosheSafdie, ebenUpton, cynthiaBreazeal, svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
 
 const formatDate = (isoDate) => new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -68,7 +70,7 @@ const profileCards = profiles.map((profile) => `<article class="profile-card">
     <a class="profile-card-image" href="${profile.path}" aria-label="Read the ${profile.title} profile">
       <img src="${profile.image}" alt="${profile.imageAlt}" width="${profile.imageWidth || 1920}" height="${profile.imageHeight || 2879}" loading="lazy"${profile.imagePosition ? ` style="object-position:${profile.imagePosition}"` : ''}>
     </a>
-    <p class="profile-card-image-credit">Photo: <a href="${profile.imageSource}" target="_blank" rel="noreferrer">${profile.imageCreator}${profile.imageRepository ? ` / ${profile.imageRepository}` : ` (<span class="creator-handle">${profile.imageCreatorAccount}</span>) / Wikimedia Commons`}</a> — <a href="${profile.imageLicenseUrl}" target="_blank" rel="license noreferrer">${profile.imageLicense}</a>. ${profile.imageDisplayNote}</p>
+    <p class="profile-card-image-credit">Photo: <a href="${profile.imageSource}" target="_blank" rel="noreferrer">${profile.imageCopyrightHolder ? profile.imageCredit : `${profile.imageCreator}${profile.imageRepository ? ` / ${profile.imageRepository}` : ` (<span class="creator-handle">${profile.imageCreatorAccount}</span>) / Wikimedia Commons`}`}</a> — <a href="${profile.imageLicenseUrl}" target="_blank" rel="license noreferrer">${profile.imageLicense}</a>. ${profile.imageDisplayNote}</p>
   </div>
   <div class="profile-card-copy">
     <p class="profile-card-meta">${profile.category}${profile.draft ? " · Editorial draft" : ` · Published ${formatDate(profile.datePublished)}`}</p>
