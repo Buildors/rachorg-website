@@ -62,7 +62,9 @@ import { guidoVanRossum } from "./guido-van-rossum.mjs";
 
 import { normanFoster } from "./norman-foster.mjs";
 
-export const profiles = [normanFoster, guidoVanRossum, richardSutton, lindaFried, renzoPiano, donaldKnuth, rodneyBrooks, jamesAllison, mayaLin, bjarneStroustrup, joyBuolamwini, michaelJFox, mosheSafdie, ebenUpton, cynthiaBreazeal, svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
+import { jenniferDoudna } from "./jennifer-doudna.mjs";
+
+export const profiles = [jenniferDoudna, normanFoster, guidoVanRossum, richardSutton, lindaFried, renzoPiano, donaldKnuth, rodneyBrooks, jamesAllison, mayaLin, bjarneStroustrup, joyBuolamwini, michaelJFox, mosheSafdie, ebenUpton, cynthiaBreazeal, svantePaabo, jeanneGang, linusTorvalds, rajReddy, shinyaYamanaka, francisKere, timBernersLee, sergeiRachmaninoff, judeaPearl, carolGreider, anneLacaton, barbaraLiskov, yannLeCun, drewWeissman, alejandroAravena, vintCerf, geoffreyHinton, maryClaireKing, annaHeringer, radiaPerlman, feiFeiLi, katalinKariko, shigeruBan, brewsterKahle, yoshuaBengio, davidSinclair, demisHassabis];
 
 const formatDate = (isoDate) => new Intl.DateTimeFormat("en-US", {
   year: "numeric",
